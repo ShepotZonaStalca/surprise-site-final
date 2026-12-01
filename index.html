@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом!</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--text:#e8ecff;--accent:#ffd35a;--snow:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%, #162040 0%, var(--bg) 60%);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+  .author{position:fixed;top:12px;left:12px;z-index:100;font-weight:600;color:#ffd35a;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+  .garland{position:fixed;top:0;left:0;width:100%;height:46px;z-index:50;pointer-events:none}
+  .garland span{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;animation:drop 3.4s linear infinite}
+  @keyframes drop{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
+  .bulb--red{background:#ff5f6d;box-shadow:0 0 18px #ff5f6d}
+  .bulb--green{background:#5fff8a;box-shadow:0 0 18px #5fff8a}
+  .bulb--gold{background:var(--accent);box-shadow:0 0 18px var(--accent)}
+  .bulb--blue{background:#6acbff;box-shadow:0 0 18px #6acbff}
+  main{max-width:760px;margin:74px auto 120px;padding:0 20px;text-align:center}
+  h1{font-size:clamp(28px,5vw,54px);line-height:1.15;margin:18px 0 10px}
+  .sub{color:#aeb8e0;font-size:clamp(15px,2.4vw,19px);max-width:560px;margin:0 auto 34px}
+  .card{background:var(--card);border:1px solid #23305a;border-radius:22px;padding:34px 26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card h2{font-size:22px;margin-bottom:14px;color:var(--accent)}
+  .video-wrap{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:16px 0 22px}
+  .video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hint{color:#8b96c4;font-size:13px;margin-top:10px}
+  footer{color:#6b76a8;font-size:14px;text-align:center;margin-top:40px}
+  /* снег */
+  .snow{position:fixed;inset:0;z-index:40;pointer-events:none}
+  .snow-layer{position:absolute;top:0;left:0;width:100%;height:100%}
+  .flake{position:absolute;width:8px;height:8px;background:var(--snow);border-radius:50%;opacity:.85;}
+</style>
+</head>
+<body>
+  <div class="author">SHEPOTZONE</div>
+  <div class="garland" id="garland"></div>
+  <div class="snow" id="snow"></div>
+
+  <main>
+    <h1 id="greeting">С Новым 2027 годом!</h1>
+    <p class="sub" id="message">Пусть этот год принесёт тебе море удачи, верных друзей и крутых побед. Пусть сбываются самые смелые мечты, а каждый день будет как маленький праздник. Здоровья, тепла и настоящего новогоднего чуда!</p>
+
+    <div class="card">
+      <h2>Новогодний сюрприз</h2>
+      <div class="video-wrap">
+        <video controls autoplay muted playsinline id="surpriseVideo">
+          <source src="https://files.catbox.moe/hg89tq.mp4" type="video/mp4">
+          Твой браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+      <p class="hint">Видео запустится автоматически. Звук выключен — включи его кнопкой громкости на плеере.</p>
+    </div>
+  </main>
+
+  <footer>Сделано к первому дню зимы</footer>
+
+<audio id="bgMusic" src="https://files.catbox.moe/6ymtid.mp3" loop></audio>
+
+<script>
+  // Гирлянда
+  const g = document.getElementById("garland");
+  const cols = ["bulb--red","bulb--green","bulb--gold","bulb--blue"];
+  for(let i=0;i<26;i++){
+    const s=document.createElement("span");
+    s.className=cols[i%4];
+    s.style.left=(Math.random()*100)+"%";
+    s.style.animationDelay=(Math.random()*3.4)+"s";
+    g.appendChild(s);
+  }
+
+  // Снегопад
+  const snow = document.getElementById("snow");
+  const layer = document.createElement("div");
+  layer.className="snow-layer";
+  snow.appendChild(layer);
+  function addFlake(){const f=document.createElement("div");f.className="flake";f.style.left=Math.random()*100+"vw";f.style.top=-20+"px";f.style.animationDuration=(3+Math.random()*4)+"s";f.style.animationDelay=Math.random()*3+"s";f.style.fontSize=(4+Math.random()*4)+"px";layer.appendChild(f);setTimeout(()=>f.remove(),5000);}
+  setInterval(addFlake,120);
+
+  // Музыка и видео
+  const bgMusic = document.getElementById("bgMusic");
+  const video = document.getElementById("surpriseVideo");
+
+  // Запускаем фоновую музыку сразу
+  bgMusic.volume = 0.3;
+  bgMusic.play().catch(()=>{});
+
+  // При старте видео — выключаем музыку
+  video.addEventListener("play", () => {
+    bgMusic.pause();
+  });
+
+  // Когда видео закончилось — включаем музыку снова
+  video.addEventListener("ended", () => {
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(()=>{});
+  });
+</script>
+</body>
+</html>
